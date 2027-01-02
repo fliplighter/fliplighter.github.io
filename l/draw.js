@@ -144,7 +144,14 @@ const Draw = (() => {
         const c = lid ? '#35e6ff' : '#ff3fb0', tube = (attrs) => rect(x + 14, y + 14, w - 28, h - 28, { rx: 14, fill: 'none', stroke: c, ...attrs });
         out.append(tube({ 'stroke-width': 12, filter: 'url(#softer)', opacity: .8 }), tube({ 'stroke-width': 5 }), tube({ 'stroke-width': 1.8, stroke: '#fff' }));
       }
-      if (type === 'klassik' && !['dragon', 'butterfly', 'leather', 'neon'].includes(pat)) {
+      // a lighter of your own: a pressed frame, on gloss and matte with a golden line
+      if (look.framed) {
+        const jet = type === 'sturm', sx = jet ? 36 : 13, low = jet && !lid ? 50 : 13;
+        const frame = (i, attrs) => rect(x + sx + i, y + 13 + i, w - 2 * (sx + i), h - 13 - low - 2 * i, { rx: 22 - i * .8, fill: 'none', ...attrs });
+        if (!(jet && lid)) out.append(frame(0, { stroke: '#000', 'stroke-width': 5, opacity: .5 }), frame(3.4, { stroke: '#fff', 'stroke-width': 1.5, opacity: .42 }), frame(-3, { stroke: '#fff', 'stroke-width': 1.2, opacity: .26 }),
+          frame(8.5, { stroke: look.inlaid ? '#f3c766' : '#000', 'stroke-width': look.inlaid ? 1.7 : 1.3, opacity: look.inlaid ? .9 : .5 }));
+      }
+      if (type === 'klassik' && !look.framed && !['dragon', 'butterfly', 'leather', 'neon'].includes(pat)) {
         const from = lid ? -84 : -88, to = lid ? 78 : 88, y0 = lid ? -112 : 193, y1 = lid ? -30 : 220;
         let dark = '', light = '';
         for (let px = from; px <= to; px += 9) { dark += `M${px} ${y0}V${y1}`; light += `M${px + 3.4} ${y0}V${y1}`; }
@@ -211,7 +218,8 @@ const Draw = (() => {
     const probe = rows.map((t) => { const e = el('text', { 'font-family': family, 'font-weight': weight, 'font-size': size, 'text-anchor': 'middle' }); e.textContent = t; holder.append(e); return e; });
     let wide = Math.max(1, ...probe.map((e) => Math.max(e.getComputedTextLength(), e.getBBox().width)));
     probe.forEach((e) => e.remove());
-    if (wide > 208) { size *= 208 / wide; wide = 208; }
+    const most = look.framed ? 172 : 208;
+    if (wide > most) { size *= most / wide; wide = most; }
     const cap = size * .7, step = size * (script ? .92 : 1.12), high = rows.length ? (rows.length - 1) * step + cap : 0;
     const total = high + pic + (r.symbol && rows.length ? gap : 0);
     const layer = (ink, dx, dy, attrs) => {
@@ -231,7 +239,7 @@ const Draw = (() => {
     holder.setAttribute('transform', `translate(0 ${(H * k.middle).toFixed(1)}) ${r.type === 'plastik' ? 'rotate(-90)' : ''} scale(${scale.toFixed(3)}) translate(0 ${-H * .53})`);
     const ink = '#' + Recipe.hex(look.groove), glows = look.pattern === 'neon' || look.pattern === 'meteor';
     if (glows) holder.append(layer(ink, 0, 0, { filter: 'url(#softer)', opacity: .9 }));
-    else holder.append(layer('#fff', .8, 1.1, { opacity: r.type === 'plastik' ? .25 : .4 }));
+    else holder.append(layer(look.inlaid ? '#000' : '#fff', .8, 1.1, { opacity: r.type === 'plastik' ? .25 : .4 }));
     holder.append(layer(ink, 0, 0));
   }
 

@@ -122,9 +122,9 @@ const Recipe = (() => {
     if (r.type === 'plastik') return { name, base: r.color, groove: h > 0.42 ? 0x23262c : LIGHT, surface: r.finish, pattern: null };
     const bare = r.finish === 'b' || r.finish === 'p';
     return {
-      name, surface: r.finish, pattern: null,
+      name, surface: r.finish, pattern: null, framed: true, inlaid: !bare && h <= 0.34,
       base: bare ? mix(r.color, 0x6a6d74, 0.45 * Math.max(0, 1 - h / 0.06)) : r.color,
-      groove: bare ? (h > 0.09 ? mix(r.color, 0x050506, 0.86) : 0xd4d7dc) : (h > 0.34 ? 0x17181b : 0xf2f2ee),
+      groove: bare ? (h > 0.09 ? mix(r.color, 0x050506, 0.86) : 0xd4d7dc) : (h > 0.34 ? 0x17181b : 0xf3c766),
     };
   }
 
