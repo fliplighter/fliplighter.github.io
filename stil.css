@@ -129,7 +129,7 @@ p { text-wrap: pretty; }
 .send { display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 99px; background: var(--dot); color: var(--ink); font-weight: 600; font-size: 18px; text-decoration: none; }
 .send:hover { background: #fff; color: var(--ink); }
 .look { visibility: hidden; } .look.now { visibility: visible; }
-.engraved { position: absolute; left: 63.4%; top: 77.8%; transform: translate(-50%, -50%) rotate(.6deg); font-family: "Snell Roundhand", "SnellRoundhand-Bold", "Apple Chancery", "Segoe Script", cursive; font-weight: 700; line-height: 1; white-space: nowrap; color: #17161a; text-shadow: 0 1px 0 #ffffff59; }
+.engraved { position: absolute; left: 67.3%; top: 77.8%; transform: translate(-50%, -50%) rotate(.6deg); font-family: "Snell Roundhand", "SnellRoundhand-Bold", "Apple Chancery", "Segoe Script", cursive; font-weight: 700; line-height: 1; white-space: nowrap; color: #17161a; text-shadow: 0 1px 0 #ffffff59; }
 [data-look="green-case"] .engraved { color: #04261a; text-shadow: 0 1px 0 #9affcf66; } [data-look="lacquer-case"] .engraved { color: #f0cf86; text-shadow: 0 -1px 0 #4d0605; }
 
 /* 5 Rooms */
